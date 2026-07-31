@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Act4Future Spark – Interaktivní Mezerové Výzvy</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0F172A',
+                            card: '#1E293B',
+                            emerald: '#10B981',
+                            amber: '#F59E0B',
+                            indigo: '#6366F1',
+                            rose: '#F43F5E'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0F172A; color: #F8FAFC; }
+        .heading-font { font-family: 'Outfit', sans-serif; }
+        .glass-card { background: rgba(30, 41, 59, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .tab-btn.active { background-color: #6366F1; color: #FFFFFF; font-weight: 700; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- TOP HEADER -->
+    <header class="glass-card sticky top-0 z-40 px-4 py-3 border-b border-slate-800">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-emerald-400 flex items-center justify-center font-bold text-slate-950 text-xl shadow-lg shadow-indigo-500/20">
+                    ⚡
+                </div>
+                <div>
+                    <h1 class="heading-font font-extrabold text-lg leading-tight text-white">A4F SPARK</h1>
+                    <button onclick="promptClassCode()" class="text-xs text-emerald-400 font-medium hover:underline flex items-center gap-1" id="class-tag-btn">
+                        <span>Třída: <strong id="class-tag">8.A Skautská</strong></span>
+                        <i class="fa-solid fa-pen text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- GAMIFICATION STATS -->
+            <div class="flex items-center gap-3 bg-slate-900/90 px-3 py-1.5 rounded-full border border-slate-700">
+                <div class="flex items-center gap-1.5 text-amber-400 font-bold text-sm">
+                    <i class="fa-solid fa-bolt text-xs"></i>
+                    <span id="user-xp">100</span> <span class="text-[10px] text-slate-400 font-normal">XP</span>
+                </div>
+                <div class="h-4 w-px bg-slate-700"></div>
+                <div class="flex items-center gap-1.5 text-emerald-400 font-bold text-sm">
+                    <i class="fa-solid fa-award text-xs"></i>
+                    <span id="badge-count">1</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-4xl mx-auto px-4 py-6 flex-grow w-full space-y-6">
+
+        <!-- CLASS EKO-BATTERY -->
+        <section class="glass-card rounded-2xl p-5 border border-slate-700 relative overflow-hidden">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 mb-3">
+                <div>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                        🔋 Třídní Eko-Baterie <span id="class-name-display">8.A</span>
+                    </span>
+                    <h2 class="heading-font text-xl font-bold text-white mt-1">Společný Cíl Třídy</h2>
+                </div>
+                <div class="text-right">
+                    <span class="heading-font text-2xl font-extrabold text-emerald-400" id="class-percent">55 %</span>
+                </div>
+            </div>
+
+            <div class="w-full bg-slate-800 rounded-full h-3.5 overflow-hidden p-0.5 border border-slate-700">
+                <div id="class-progress-bar" class="bg-gradient-to-r from-indigo-500 via-teal-400 to-emerald-400 h-full rounded-full transition-all duration-700" style="width: 55%;"></div>
+            </div>
+            <p class="text-xs text-slate-400 mt-2">Každá splněná výzva nabíjí baterii. Výsledek promítne lektor na dalším workshopu!</p>
+        </section>
+
+        <!-- PERIOD TABS -->
+        <section class="space-y-4">
+            <div class="flex bg-slate-900/80 p-1 rounded-xl border border-slate-800 gap-1 text-xs sm:text-sm font-medium">
+                <button onclick="switchTab(1)" id="tab-1" class="tab-btn active flex-1 py-2.5 rounded-lg transition text-slate-400 hover:text-white">
+                    1. Po W1 (Spolupráce)
+                </button>
+                <button onclick="switchTab(2)" id="tab-2" class="tab-btn flex-1 py-2.5 rounded-lg transition text-slate-400 hover:text-white">
+                    2. Po W2 (Odolnost)
+                </button>
+                <button onclick="switchTab(3)" id="tab-3" class="tab-btn flex-1 py-2.5 rounded-lg transition text-slate-400 hover:text-white">
+                    3. Po W3 (Klima)
+                </button>
+            </div>
+
+            <!-- PERIOD 1 CONTENT -->
+            <div id="period-1" class="space-y-4">
+                <div class="glass-card p-5 rounded-2xl border-l-4 border-l-indigo-500">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400">🤝 Třídní Klima</span>
+                        <span class="text-xs font-bold text-amber-400">+40 XP</span>
+                    </div>
+                    <h3 class="heading-font text-lg font-bold text-white mb-1">Tichý spojenec</h3>
+                    <p class="text-sm text-slate-300 mb-4">Všiml/a sis v tomto týdnu, že někdo ze spolužáků pomohl druhým nebo podpořil týmovou pohodu? Napiš krátké anonymní poděkování.</p>
+                    <div id="ch-1-body">
+                        <button onclick="openModal('modal-p1')" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-sm transition">
+                            Odeslat tiché poděkování
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PERIOD 2 CONTENT -->
+            <div id="period-2" class="space-y-4 hidden">
+                <div class="glass-card p-5 rounded-2xl border-l-4 border-l-emerald-500">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400">🌿 Coping & Pohoda</span>
+                        <span class="text-xs font-bold text-amber-400">+60 XP</span>
+                    </div>
+                    <h3 class="heading-font text-lg font-bold text-white mb-1">Moje Oáza Klidu</h3>
+                    <p class="text-sm text-slate-300 mb-4">Najdi ve svém okolí příjemné místo se zelení (park, les, zahrada) a zajdi tam vydechnout s přáteli, psem nebo rodinou.</p>
+                    <div id="ch-2-body">
+                        <button onclick="openModal('modal-p2')" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl text-sm transition">
+                            Sdílet moji Oázu Klidu
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PERIOD 3 CONTENT -->
+            <div id="period-3" class="space-y-4 hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="glass-card p-5 rounded-2xl border-l-4 border-l-amber-500 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-500/10 text-amber-400">🕵️ Domácí detektivka</span>
+                                <span class="text-xs font-bold text-amber-400">+50 XP</span>
+                            </div>
+                            <h3 class="heading-font text-lg font-bold text-white mb-1">Odkud teče teplo?</h3>
+                            <p class="text-sm text-slate-300 mb-4">Zjisti doma, čím se u vás topí a jak se ohřívá voda.</p>
+                        </div>
+                        <div id="ch-3a-body">
+                            <button onclick="openModal('modal-p3a')" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-sm transition">
+                                Zaznamenat zdroj tepla
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl border-l-4 border-l-rose-500 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-rose-500/10 text-rose-400">🏫 Školní Průzkumník</span>
+                                <span class="text-xs font-bold text-amber-400">+50 XP</span>
+                            </div>
+                            <h3 class="heading-font text-lg font-bold text-white mb-1">Kde je v létě horko?</h3>
+                            <p class="text-sm text-slate-300 mb-4">Označ 1 místo ve škole nebo na dvoře, kde chybí stín nebo se přehřívá. (Příprava na W4!)</p>
+                        </div>
+                        <div id="ch-3b-body">
+                            <button onclick="openModal('modal-p3b')" class="w-full py-2.5 bg-rose-500 hover:bg-rose-400 text-white font-bold rounded-xl text-sm transition">
+                                Zaznamenat místo ve škole
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BADGES DISPLAY -->
+        <section class="glass-card rounded-2xl p-5">
+            <h3 class="heading-font text-base font-bold text-white mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-medal text-amber-400"></i> Sbírka Odznaků
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800 text-center">
+                    <div class="text-2xl mb-1">🚀</div>
+                    <div class="text-xs font-bold text-white">Startér A4F</div>
+                    <div class="text-[10px] text-emerald-400">Aktivní</div>
+                </div>
+                <div id="badge-p1" class="bg-slate-900/30 p-3 rounded-xl border border-slate-800 text-center opacity-40">
+                    <div class="text-2xl mb-1">🤝</div>
+                    <div class="text-xs font-bold text-slate-400">Týmový Hráč</div>
+                    <div class="text-[10px] text-slate-500">Zamčeno</div>
+                </div>
+                <div id="badge-p2" class="bg-slate-900/30 p-3 rounded-xl border border-slate-800 text-center opacity-40">
+                    <div class="text-2xl mb-1">🌳</div>
+                    <div class="text-xs font-bold text-slate-400">Objevitel Zeleně</div>
+                    <div class="text-[10px] text-slate-500">Zamčeno</div>
+                </div>
+                <div id="badge-p3" class="bg-slate-900/30 p-3 rounded-xl border border-slate-800 text-center opacity-40">
+                    <div class="text-2xl mb-1">🔥</div>
+                    <div class="text-xs font-bold text-slate-400">Eko-Detektiv</div>
+                    <div class="text-[10px] text-slate-500">Zamčeno</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800 py-3 px-4 text-center text-xs text-slate-500">
+        Act4Future &copy; Skautský institut | Nízkoprahová mezerová aplikace
+    </footer>
+
+    <!-- MODALS -->
+    <div id="modal-p1" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden z-50 flex items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full rounded-2xl p-5 border border-slate-700 space-y-3">
+            <h3 class="heading-font text-lg font-bold text-white">🤝 Tichý Spojenec</h3>
+            <textarea id="input-p1" placeholder="Co hezkého nebo užitečného se tento týden ve třídě stalo?" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white h-24 focus:outline-none"></textarea>
+            <button onclick="submitChallenge('p1', 'input-p1', 'ch-1-body', 'badge-p1', 40, 'Tichý spojenec')" class="w-full py-2.5 bg-indigo-600 font-bold rounded-xl text-sm">Odeslat anonymně (+40 XP)</button>
+        </div>
+    </div>
+
+    <div id="modal-p2" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden z-50 flex items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full rounded-2xl p-5 border border-slate-700 space-y-3">
+            <h3 class="heading-font text-lg font-bold text-white">🌿 Moje Oáza Klidu</h3>
+            <input id="input-p2" type="text" placeholder="Kde se místo nachází? (např. Park u školy)" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+            <button onclick="submitChallenge('p2', 'input-p2', 'ch-2-body', 'badge-p2', 60, 'Moje Oáza Klidu')" class="w-full py-2.5 bg-emerald-500 text-slate-950 font-bold rounded-xl text-sm">Uložit Oázu (+60 XP)</button>
+        </div>
+    </div>
+
+    <div id="modal-p3a" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden z-50 flex items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full rounded-2xl p-5 border border-slate-700 space-y-3">
+            <h3 class="heading-font text-lg font-bold text-white">🔥 Zjištění: Zdroj Tepla</h3>
+            <select id="input-p3a" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                <option value="Plynový kotel">Plynový kotel</option>
+                <option value="Dálkové teplo">Dálkové teplo (sídliště/teplárna)</option>
+                <option value="Tepelné čerpadlo / Elektro">Tepelné čerpadlo / Elektrokotel</option>
+                <option value="Dřevo / Pelety">Dřevo / Pelety / Krb</option>
+            </select>
+            <button onclick="submitChallenge('p3a', 'input-p3a', 'ch-3a-body', 'badge-p3', 50, 'Zdroj tepla doma')" class="w-full py-2.5 bg-amber-500 text-slate-950 font-bold rounded-xl text-sm">Uložit zjištění (+50 XP)</button>
+        </div>
+    </div>
+
+    <div id="modal-p3b" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden z-50 flex items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full rounded-2xl p-5 border border-slate-700 space-y-3">
+            <h3 class="heading-font text-lg font-bold text-white">🏫 Přehřívání ve škole</h3>
+            <input id="input-p3b" type="text" placeholder="Které konkrétní místo to je? (např. Třída v 2. patře)" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+            <button onclick="submitChallenge('p3b', 'input-p3b', 'ch-3b-body', '', 50, 'Místo přehřívání ve škole')" class="w-full py-2.5 bg-rose-500 font-bold rounded-xl text-sm">Uložit do školní mapy (+50 XP)</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/SEMY_VLOZTE_VAS_URL/exec';
+        
+        // Dynamic Class Code Determination (URL param ?class=XYZ or Prompt or Default)
+        const urlParams = new URLSearchParams(window.location.search);
+        let currentClassCode = urlParams.get('class') || localStorage.getItem('a4f_class_code') || '8A-SKAUT';
+
+        function updateClassCodeDisplay() {
+            document.getElementById('class-tag').innerText = currentClassCode;
+            document.getElementById('class-name-display').innerText = currentClassCode;
+        }
+
+        function promptClassCode() {
+            const newCode = prompt("Zadejte kód vaší třídy (např. 8A-SKAUT, 9B-BEROUN):", currentClassCode);
+            if (newCode && newCode.trim() !== '') {
+                currentClassCode = newCode.trim().toUpperCase();
+                localStorage.setItem('a4f_class_code', currentClassCode);
+                updateClassCodeDisplay();
+            }
+        }
+
+        // Initialize display
+        updateClassCodeDisplay();
+
+        let xp = 100;
+        let badges = 1;
+        let classPercent = 55;
+
+        function switchTab(tabNum) {
+            [1, 2, 3].forEach(i => {
+                document.getElementById(`period-${i}`).classList.add('hidden');
+                document.getElementById(`tab-${i}`).classList.remove('active');
+            });
+            document.getElementById(`period-${tabNum}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabNum}`).classList.add('active');
+        }
+
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        function submitChallenge(modalId, inputId, bodyId, badgeId, xpGain, challengeTitle) {
+            const inputElem = document.getElementById(inputId);
+            const val = inputElem ? inputElem.value : '';
+
+            closeModal(`modal-${modalId}`);
+
+            xp += xpGain;
+            classPercent = Math.min(100, classPercent + 6);
+
+            document.getElementById('user-xp').innerText = xp;
+            document.getElementById('class-percent').innerText = classPercent + ' %';
+            document.getElementById('class-progress-bar').style.width = classPercent + '%';
+
+            document.getElementById(bodyId).innerHTML = `
+                <div class="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs text-emerald-400 font-semibold flex items-center justify-between">
+                    <span><i class="fa-solid fa-check-circle"></i> Splněno pro třídu ${currentClassCode}! Děkujeme.</span>
+                    <span class="text-white">+${xpGain} XP</span>
+                </div>
+            `;
+
+            if (badgeId) {
+                badges++;
+                document.getElementById('badge-count').innerText = badges;
+                const b = document.getElementById(badgeId);
+                b.classList.remove('opacity-40');
+                b.querySelector('div:last-child').innerText = 'Odemčeno';
+                b.querySelector('div:last-child').className = 'text-[10px] text-emerald-400 font-bold';
+            }
+
+            // Odeslat data s DYNAMICKÝM KÓDEM TŘÍDY
+            if (GOOGLE_SCRIPT_URL && !GOOGLE_SCRIPT_URL.includes('SEMY_VLOZTE')) {
+                fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        classCode: currentClassCode,
+                        period: modalId.substring(0, 2),
+                        challengeId: challengeTitle,
+                        responseValue: val,
+                        xp: xpGain
+                    })
+                }).catch(err => console.log('Offline mód:', err));
+            }
+        }
+    </script>
+</body>
+</html>
